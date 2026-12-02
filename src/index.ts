@@ -3,6 +3,8 @@ import * as cli from "./cli.ts";
 import * as llm from "./llm.ts";
 import * as tools from "./tools/index.ts";
 
+const MAX_ROUNDS = 25;
+
 const messages: ChatMessages[] = [];
 
 while (true) {
@@ -10,15 +12,15 @@ while (true) {
   messages.push({ role: "user", content: userMessage });
 
   let modelResponse = await llm.complete(messages, tools.schemas);
-  if (modelResponse.toolCalls?.length) {
+  for (let round = 1; modelResponse.toolCalls?.length && round <= MAX_ROUNDS; round++) {
     messages.push(modelResponse);
     for (const call of modelResponse.toolCalls) {
       messages.push({ role: "tool", toolCallId: call.id, content: await tools.run(call) });
     }
-    modelResponse = await llm.complete(messages, tools.schemas);
+    modelResponse = await llm.complete(messages, tools.schemas, round < MAX_ROUNDS ? "auto" : "none");
   }
 
-  const answer = String(modelResponse.content || "The model replied with nothing. It may want another tool, but gets one batch per prompt.");
+  const answer = String(modelResponse.content || "The model replied with nothing.");
   messages.push({ role: "assistant", content: answer });
 
   await cli.reply(answer);

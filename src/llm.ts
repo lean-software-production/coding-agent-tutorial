@@ -10,12 +10,12 @@ const model = process.env.OPENROUTER_MODEL ?? "openai/gpt-6-luna";
 const alreadyLogged = new WeakMap<ChatMessages[], number>();
 let requests = 0;
 
-export async function complete(messages: ChatMessages[], schemas: ChatFunctionToolFunction[]) {
+export async function complete(messages: ChatMessages[], schemas: ChatFunctionToolFunction[], toolChoice: "auto" | "none" = "auto") {
   const number = ++requests;
-  logRequest(number, messages, schemas);
+  logRequest(number, messages, schemas, toolChoice);
   const startedAt = Date.now();
   const response = await client.chat
-    .send({ chatRequest: { model, messages, tools: schemas } })
+    .send({ chatRequest: { model, messages, tools: schemas, toolChoice } })
     .catch((error) => logFailure(number, Date.now() - startedAt, error));
   const reply = response.choices[0].message;
   const usage = `${response.usage?.promptTokens} prompt tokens`;
@@ -24,9 +24,9 @@ export async function complete(messages: ChatMessages[], schemas: ChatFunctionTo
   return reply;
 }
 
-function logRequest(number: number, messages: ChatMessages[], schemas: ChatFunctionToolFunction[]) {
-  const names = schemas.map((tool) => tool.function.name).join(", ");
-  log.write(`[llm] request ${number}: ${messages.length} messages, tools: ${names}`, messages.slice(alreadyLogged.get(messages)));
+function logRequest(number: number, messages: ChatMessages[], schemas: ChatFunctionToolFunction[], toolChoice: string) {
+  const offered = `tools: ${schemas.map((tool) => tool.function.name).join(", ")}, tool choice: ${toolChoice}`;
+  log.write(`[llm] request ${number}: ${messages.length} messages, ${offered}`, messages.slice(alreadyLogged.get(messages)));
   alreadyLogged.set(messages, messages.length);
 }
 
