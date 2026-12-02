@@ -14,3 +14,7 @@ export async function reply(text: string) {
   console.log(await marked.parse(text));
   console.log(chalk.dim("─".repeat(40)));
 }
+
+export function using(tool: string) {
+  console.log(chalk.yellow(`Tool: ${tool}`));
+}
