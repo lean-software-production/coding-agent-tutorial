@@ -1,11 +1,12 @@
 import type { ChatMessages } from "@openrouter/sdk/models";
 import * as cli from "./cli.ts";
 import * as llm from "./llm.ts";
+import * as prompt from "./prompt.ts";
 import * as tools from "./tools/index.ts";
 
 const MAX_ROUNDS = 25;
 
-const messages: ChatMessages[] = [];
+const messages: ChatMessages[] = [prompt.system];
 
 while (true) {
   const userMessage = await cli.ask();
