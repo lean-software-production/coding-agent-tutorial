@@ -25,7 +25,7 @@ The agent is modular from the first iteration. Each module has one job, and a re
 
 | Module | Its job | Arrives in |
 |---|---|---|
-| `src/index.ts` | The prompt loop. From 003 it also holds the conversation. | starter |
+| `src/index.ts` | The prompt loop. From 003 it also holds the conversation, and from 004 to 014 the loop that sends tool results back to the model. 015 moves that loop to `src/agent.ts`. The tools themselves never live here. | starter |
 | `src/cli.ts` | Everything the human sees or types: the prompt, the reply, the tool trace, and the guardrail question. | starter |
 | `src/llm.ts` | The OpenRouter client and the model request. | starter |
 | `src/tools/index.ts` | The list of tools. It runs a call, traces it and returns its result. | 004 |
@@ -37,6 +37,7 @@ The agent is modular from the first iteration. Each module has one job, and a re
 | `src/skills.ts` | Finds and parses skills. | 014 |
 | `src/agent.ts` | The tool-call loop as a function, so a subagent can run it too. | 015 |
 
+- Each spec's `## Where the code goes` section lists the files that iteration creates or changes. Put the code there and nowhere else.
 - Put new code in the module the table names. Create a module when its iteration arrives, not before.
 - A new tool is a new file in `src/tools/`, added to the list in `src/tools/index.ts`.
 - Import modules whole, as in `import * as cli from "./cli.ts"`, so every call says where it lives: `cli.reply(...)`, `llm.complete(...)`.

@@ -19,7 +19,14 @@ To fulfill a prompt, the model might need to run a tool, examine the tool output
 - Print one trace per tool call.
 - Limit each user prompt to 25 tool-call rounds.
 - After the 25th round, make one final request that cannot call tools, and print its text.
-- The loop stays in `src/index.ts`. `src/llm.ts` takes the tool choice for the final request, and logs it in the request headline, so the final request shows up as `tool choice: none`.
+- Log the tool choice in each request's headline, so the final request shows up as `tool choice: none`.
+
+## Where the code goes
+
+| File | Change |
+|---|---|
+| `src/index.ts` | Repeat the batch while the model asks for tools, up to 25 rounds. |
+| `src/llm.ts` | `complete` takes the tool choice, sends it and logs it. |
 
 ## Example
 

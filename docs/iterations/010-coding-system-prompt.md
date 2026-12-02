@@ -14,7 +14,13 @@ Every iteration so far gave the agent something it could not do before. This one
 - Put a `system` message at the front of the conversation, before the first user prompt.
 - Add it to the conversation once. Every request then starts with it, including the ones inside the tool-call loop.
 - Keep its content to a handful of working habits in plain sentences, short enough to read aloud. For example: read a file before you change it; run the check after you change anything and read what it printed; a failing check is the only thing you work on until it passes; never say a job is done unless a command you ran says so.
-- Put the prompt in `src/prompt.ts`, as one clearly named constant, and export the system message from there. `src/index.ts` starts the conversation with it.
+
+## Where the code goes
+
+| File | Change |
+|---|---|
+| `src/prompt.ts` | New. The working habits, in one clearly named constant, and the `system` message built from them. |
+| `src/index.ts` | Start the conversation with `prompt.system`. |
 
 ## Example
 

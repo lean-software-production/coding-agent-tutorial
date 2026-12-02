@@ -10,7 +10,7 @@ Follow this process exactly:
 1. Read `docs/iterations/README.md`.
 2. Find the first ledger row whose status is `WIP`: someone stopped part-way, so look at what is already done and carry on from there. If there is none, take the first `Todo`.
 3. If no iteration is `WIP` or `Todo`, stop and report that there is nothing to implement.
-4. Read the spec linked from that row, including its `## Key concept`, `## Example`, and `## Pressure test` sections.
+4. Read the spec linked from that row, including its `## Key concept`, `## Where the code goes`, `## Example`, and `## Pressure test` sections.
 5. If the spec is unclear, stop and ask before editing.
 6. Check the working tree and avoid touching unrelated user changes.
 7. Check the current branch.
@@ -26,7 +26,7 @@ Follow this process exactly:
 17. Report back with:
     - the iteration number and title
     - the key concept in plain language
-    - a short summary of what changed
+    - a short summary of what changed, file by file
     - the spec's `## Example` as something the human can try
     - the spec's `## Pressure test` as the remaining shortcoming
 18. Ask: "Ready for me to implement the next iteration?"
@@ -41,7 +41,7 @@ Rules:
 - Do not make a separate commit for the `WIP` ledger change.
 - Do not commit unrelated existing changes.
 - Keep each implementation scoped to its spec.
-- Put every change in the module that "Where the code goes" in `AGENTS.md` names, and keep `src/index.ts` a short prompt loop.
+- Put every change in the file the spec's `## Where the code goes` names, and keep `src/index.ts` a short prompt loop. Before committing, check the diff: each file should do what its row says, and no file should be changed that the table does not list.
 - Do not fix the spec's `## Pressure test`; use it to tee up the next iteration.
 - Keep the code minimal and focused on the learning goal.
 - Avoid defensive code and production hardening unless the spec asks for it.

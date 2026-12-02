@@ -46,6 +46,12 @@ One short paragraph explaining the main idea this iteration teaches.
 - Observable behavior only.
 - Include inherited behavior when it matters.
 
+## Where the code goes
+
+| File | Change |
+|---|---|
+| `src/<module>.ts` | New, or what changes in it. |
+
 ## Example
 
 A runnable manual check, with the prompt, expected trace/output, and any important assertion.
@@ -59,5 +65,6 @@ Guidelines:
 
 - Do not duplicate the iteration number in the title; the filename and ledger already carry it.
 - Use `## Key concept` to name the lesson, not the implementation steps.
+- Use `## Where the code goes` to list every file the iteration creates or changes, and what goes in each. Follow the module table in `AGENTS.md`; keep `## Requirements` about behaviour.
 - Use `## Example` as the manual check.
 - Always include `## Pressure test` to explain why the next iteration is needed.

@@ -12,9 +12,14 @@ Tell the agent the rules of the project it is working in.
 - Add the workspace's `AGENTS.md`, if there is one, to the end of the system message.
 - There is still exactly one system message.
 - Read the file once, when the agent starts.
-- Build the system message in `src/prompt.ts`.
 
 A cloned project's `AGENTS.md` is someone else's text, now speaking with the authority of your system prompt to an agent that has `bash`. The guardrails still apply; the instructions are only words. Read the file before you run an agent on code you do not trust.
+
+## Where the code goes
+
+| File | Change |
+|---|---|
+| `src/prompt.ts` | Read `AGENTS.md` and add it to the system message. |
 
 ## Example
 

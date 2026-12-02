@@ -9,11 +9,20 @@ A subagent is the loop you already have, called as a tool. It starts with an emp
 ## Requirements
 
 - Build on 014.
-- Move the tool-call loop from `src/index.ts` into a function in `src/agent.ts` that takes a task, a conversation and the tools, and returns the final text. The prompt loop calls it.
-- Add a `subagent` tool in `src/tools/subagent.ts`. It takes a `task`, runs that function on a new conversation, and returns the text.
+- Move the tool-call loop into a function that takes a task, a conversation and the tools, and returns the final text. The prompt loop calls it.
+- Add a `subagent` tool. It takes a `task`, runs that function on a new conversation, and returns the text.
 - A new conversation holds the same system message and the task, and nothing from the conversation that asked.
 - A subagent has every tool except `subagent`.
 - Subagents run one at a time, in order.
+
+## Where the code goes
+
+| File | Change |
+|---|---|
+| `src/agent.ts` | New. `runTask(task, conversation, tools)`: the tool-call loop, moved out of `src/index.ts`. |
+| `src/tools/subagent.ts` | New. The tool's `schema`, and `run`, which calls `runTask` on a new conversation with every tool except itself. |
+| `src/tools/index.ts` | Add the tool to the list. |
+| `src/index.ts` | Call `agent.runTask` for each prompt. Only the prompt loop is left here. |
 
 ## Example
 

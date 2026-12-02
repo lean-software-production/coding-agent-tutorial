@@ -16,9 +16,18 @@ A skill is a folder with a `SKILL.md`: a name and a description, then the instru
 - If a project skill and a personal skill share a name, use the project's and print `Project skill <name> replaces your personal one.`
 - If a skill has no valid name and description, skip it and print `Skipped <path>` and why.
 - Load the skills once, when the agent starts, and print `Skills: <count>`.
-- Keep the loading code in `src/skills.ts`. Add the list to the system message in `src/prompt.ts`, and put the tool in `src/tools/skill.ts`.
 
 Like `AGENTS.md`, a skill in a cloned project is someone else's instructions to an agent with `bash`. Read it before you run the agent there.
+
+## Where the code goes
+
+| File | Change |
+|---|---|
+| `src/skills.ts` | New. Finds and parses the skills when the agent starts. |
+| `src/tools/skill.ts` | New. The tool's `schema` and `run`. |
+| `src/tools/index.ts` | Add the tool to the list. |
+| `src/prompt.ts` | List each skill's name and description in the system message. |
+| `src/cli.ts` | `note` prints the messages about skills. |
 
 ## Example
 

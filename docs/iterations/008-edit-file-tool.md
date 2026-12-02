@@ -20,7 +20,15 @@ A second tool is where dispatch appears. The model names the tool it wants; the 
 - Answer a tool name you do not have with an error result that names it.
 - Start every error result with `Error:`.
 - Print a trace before running each tool: its name, with the argument values in parentheses.
-- Put the tool in `src/tools/edit-file.ts` and the dispatch in `src/tools/index.ts`. Move the check that keeps a path inside the project to `src/tools/project.ts`, so both file tools share it.
+
+## Where the code goes
+
+| File | Change |
+|---|---|
+| `src/tools/edit-file.ts` | New. The tool's `schema` and `run`. |
+| `src/tools/project.ts` | New. `insideProject`, moved out of `src/tools/read-file.ts` so both file tools share it. |
+| `src/tools/read-file.ts` | Use `project.insideProject` instead of its own check. |
+| `src/tools/index.ts` | Add the tool to the list, and look each call up by name. |
 
 ## Example
 

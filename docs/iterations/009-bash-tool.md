@@ -19,7 +19,13 @@ A shell closes the loop: the agent can now change a file and then check its own 
 - Cut the output off after about 8000 characters and say so in the result.
 - Kill a command still running after 30 seconds and say so in the result.
 - Print a trace before running each tool.
-- Put the tool in `src/tools/bash.ts`.
+
+## Where the code goes
+
+| File | Change |
+|---|---|
+| `src/tools/bash.ts` | New. The tool's `schema` and `run`. |
+| `src/tools/index.ts` | Add the tool to the list. |
 
 ## Example
 

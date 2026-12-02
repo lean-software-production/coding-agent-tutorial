@@ -18,7 +18,16 @@ When we make an API call to the model, we can offer it tools. The model may resp
 - Ignore extra tool calls for that prompt, and leave them out of the history: the API rejects a tool call that has no result.
 - Print a trace before running the tool: its name, with the argument values in parentheses.
 - If the model replies with nothing, explain why instead of printing a blank reply.
-- Put the tool in `src/tools/read-file.ts`: its `schema`, and a `run` function that takes the parsed arguments. `src/tools/index.ts` lists the tools, prints the trace and runs a call. `src/index.ts` only adds the call and its result to the conversation.
+
+## Where the code goes
+
+| File | Change |
+|---|---|
+| `src/tools/read-file.ts` | New. The tool's `schema`, and `run`, which takes the parsed arguments and reads the file. |
+| `src/tools/index.ts` | New. `schemas`, the list of tools offered to the model. `run` prints the trace, runs a call and turns an error into its result. `describe` formats a call as `name(arguments)`. |
+| `src/llm.ts` | `complete` takes the tool schemas and returns the whole reply, so tool calls come back with it. |
+| `src/cli.ts` | `using` prints the `Tool:` trace. |
+| `src/index.ts` | Add the one tool call and its result to the conversation, then ask the model again. Nothing about the tool itself lives here. |
 
 ## Example
 

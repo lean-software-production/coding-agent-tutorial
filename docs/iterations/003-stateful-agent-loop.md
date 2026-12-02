@@ -14,8 +14,14 @@ Conversation memory means sending previous turns back to the model on each reque
 - Store user prompts and assistant replies in memory.
 - Send the full session history to the LLM each turn.
 - Do not save memory to disk.
-- Keep the conversation in `src/index.ts` and pass it to `src/llm.ts`, which sends whatever it is given.
 - Stop on Ctrl-C.
+
+## Where the code goes
+
+| File | Change |
+|---|---|
+| `src/index.ts` | Hold the conversation. Add each prompt and each answer to it. |
+| `src/llm.ts` | `complete` takes the conversation and sends it as it is. |
 
 ## Example
 
