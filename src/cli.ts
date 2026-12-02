@@ -6,7 +6,7 @@ import { markedTerminal } from "marked-terminal";
 marked.use(markedTerminal());
 
 export function ask() {
-  return input({ message: chalk.cyan("You:") });
+  return input({ message: chalk.cyan("You:") }).catch(() => process.exit());
 }
 
 export async function reply(text: string) {
