@@ -15,6 +15,9 @@ by giving your agent a real coding task.
 You can write each step yourself with an agent coaching you, or let the agent
 implement each iteration and explain what changed.
 
+The workshop slides are at
+[lean-software-production.github.io/slides/2026-12/build-your-own-coding-agent](https://lean-software-production.github.io/slides/2026-12/build-your-own-coding-agent/).
+
 ## How the tutorial works
 
 1. **[Set up your environment](#set-up-your-environment).** Use GitHub
