@@ -6,13 +6,14 @@ import * as bash from "./bash.ts";
 import * as editFile from "./edit-file.ts";
 import * as readFile from "./read-file.ts";
 import * as skill from "./skill.ts";
+import * as subagent from "./subagent.ts";
 
 type Tool = {
   schema: ChatFunctionToolFunction;
   run(args: Record<string, string>): Promise<string>;
 };
 
-const all: Tool[] = [readFile, editFile, bash, skill];
+const all: Tool[] = [readFile, editFile, bash, skill, subagent];
 
 export const schemas = all.map((tool) => tool.schema);
 
