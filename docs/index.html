@@ -5,26 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Build a Coding Agent — Screens</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="https://lean-software-production.github.io/brand/kit/sketchbook.css">
+<script src="https://lean-software-production.github.io/brand/kit/sketchbook.js" defer></script>
 <style>
   :root {
-    --bg: #f6f7f9;
-    --panel: #ffffff;
-    --panel-2: #eef1f5;
-    --border: #d3d9e2;
-    --text: #161b26;
-    --muted: #5b6573;
-    --accent: #c2410c;
-    --accent-2: #1d6fb8;
-    --green: #1a7f37;
+    --bg: var(--sk-page);
+    --text: var(--sk-text);
+    --muted: color-mix(in oklab, var(--sk-text) 78%, var(--sk-page));
+    --accent: var(--sk-coral-text);
+    --accent-2: var(--sk-blue-text);
+    --green: var(--sk-forest-text);
+    --line: var(--sk-teal);
+    --code-bg: #f1ead9;
     --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
   body {
-    background: var(--bg);
     color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.5;
+    font-family: var(--sk-font-body);
+    font-size: 18px;
+    line-height: 1.4;
     overflow: hidden;
   }
 
@@ -33,7 +34,7 @@
     height: 100vh;
     max-width: 1500px;
     margin: 0 auto;
-    padding: clamp(30px, 5.5vh, 62px) 48px 66px;
+    padding: clamp(24px, 4.5vh, 52px) 48px 66px;
     flex-direction: column;
     justify-content: center;
     justify-content: safe center;
@@ -42,120 +43,153 @@
   .screen.on { display: flex; }
 
   .eyebrow {
-    color: var(--accent); font-size: 13px; font-weight: 700;
-    letter-spacing: .14em; text-transform: uppercase;
+    font-family: var(--sk-font-label); color: var(--sk-rust-text);
+    font-size: clamp(16px, 1.5vw, 22px); line-height: 1.1;
   }
-  h1 { font-size: clamp(23px, 2.9vw, 38px); margin: 4px 0 3px; line-height: 1.1; }
-  .sub { color: var(--muted); font-size: clamp(13px, 1.35vw, 17px); margin: 0 0 12px; max-width: 84ch; }
+  h1 {
+    font-family: var(--sk-font-label); font-weight: 400; color: var(--sk-heading);
+    font-size: clamp(26px, 3vw, 42px); margin: 2px 0 6px; line-height: 1.1;
+  }
+  h1 em { font-style: normal; color: var(--accent); }
+  h1.sk-title { font-family: var(--sk-font-title); color: var(--sk-title-text); font-size: clamp(28px, min(3.6vw, 6.4vh), 56px); line-height: 1.15; text-align: left; margin: 4px 0 8px; }
+  h1.sk-title .sk-burst { padding-left: 0; }
+  h1.sk-title .sk-burst::before { display: none; }
+  .sub { color: var(--text); font-size: clamp(16px, min(1.6vw, 2.9vh), 22px); line-height: 1.3; margin: 0 0 12px; max-width: 80ch; }
 
   figure { margin: 0; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
-  figure svg { width: 100%; max-height: 66vh; height: auto; display: block; }
+  figure svg { width: 100%; max-height: 66vh; height: auto; display: block; color: var(--sk-ink); }
+  figure svg text:not([font-family]) { font-family: var(--sk-font-body); font-size-adjust: .52; }
+  figure svg :is(rect, line, path, circle) { filter: url(#sk-wobble-line); }
   figcaption {
-    margin-top: 12px; color: var(--muted); font-size: clamp(13px, 1.3vw, 16px);
+    margin-top: 12px; font-size: clamp(16px, 1.55vw, 21px);
     text-align: center; max-width: 90ch; margin-left: auto; margin-right: auto;
   }
-  figcaption b { color: var(--text); }
+  figcaption b { color: var(--accent); font-weight: 400; }
 
   /* lesson table */
-  table { width: 100%; border-collapse: collapse; font-size: clamp(11px, 1.15vw, 15px); }
+  table { width: 100%; border-collapse: collapse; font-size: clamp(14px, 1.4vw, 19px); line-height: 1.2; }
   th {
-    text-align: left; font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
-    color: var(--muted); padding: 5px 11px; border-bottom: 2px solid var(--border);
+    text-align: left; font-family: var(--sk-font-label); font-weight: 400; font-size: 1.05em;
+    color: var(--sk-heading); padding: 4px 11px; border-bottom: 2.5px solid var(--sk-line);
   }
-  td { padding: 4px 11px; border-bottom: 1px solid var(--border); }
+  td { padding: 3px 11px; border-bottom: 1px dashed color-mix(in oklab, var(--sk-line) 30%, var(--sk-page)); }
   tr:last-child td { border-bottom: none; }
-  td.n { font-family: var(--mono); color: var(--accent); font-weight: 700; width: 40px; }
-  td.slug { font-family: var(--mono); color: var(--accent-2); white-space: nowrap; }
-  td.hurt { color: var(--muted); }
-  tr.given td { background: #eef7f0; }
-  tr.given td.slug::after { content: " ✓ given"; color: var(--green); font-family: inherit; font-size: .82em; }
-  tr.finale td { background: #fff4ec; font-weight: 600; }
-  tr.finale td.hurt { font-weight: 400; }
+  td.n { font-family: var(--sk-font-title); color: var(--sk-teal-text); width: 40px; }
+  td.slug { font-family: var(--mono); font-size: .8em; color: var(--accent-2); white-space: nowrap; }
+  td.hurt { color: var(--sk-coral-text); }
+  tr.given td { background: color-mix(in oklab, var(--sk-forest) 10%, var(--sk-page)); }
+  tr.given td.slug::after { content: " ✓ given"; color: var(--green); font-family: var(--sk-font-body); font-size: 1.1em; }
+  tr.finale td { background: var(--sk-highlighter); }
+  tr.finale td.n { color: var(--sk-title-text); }
 
   .cols { display: grid; grid-template-columns: 1.1fr 1fr; gap: 26px; align-items: stretch; }
   .cols > * { min-width: 0; }
-  .step { display: flex; gap: 12px; margin-bottom: 10px; }
+  .step { display: flex; align-items: flex-start; gap: 14px; margin-bottom: clamp(6px, 1.3vh, 12px); }
   .step .num {
-    flex: 0 0 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff;
-    display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;
+    position: relative; isolation: isolate; flex: 0 0 auto; width: 1.9em; height: 1.9em;
+    display: inline-grid; place-items: center; padding-top: .12em;
+    font-family: var(--sk-font-title); font-size: clamp(15px, 1.4vw, 19px); line-height: 1;
+    color: var(--sk-on-accent);
   }
-  .step .body { font-size: clamp(12px, 1.2vw, 15.5px); }
-  .step .body b { display: block; }
-  .step .body span { color: var(--muted); font-size: .93em; }
+  .step .num::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: var(--sk-accent); filter: url(#sk-wobble); }
+  .step:nth-of-type(5n+1) .num { --sk-accent: var(--sk-mustard); --sk-on-accent: var(--sk-ink-title); }
+  .step:nth-of-type(5n+2) .num { --sk-accent: var(--sk-teal); --sk-on-accent: var(--sk-ink-title); }
+  .step:nth-of-type(5n+3) .num { --sk-accent: var(--sk-forest); --sk-on-accent: #fff; }
+  .step:nth-of-type(5n+4) .num { --sk-accent: var(--sk-coral); --sk-on-accent: var(--sk-ink-title); }
+  .step:nth-of-type(5n+5) .num { --sk-accent: var(--sk-blue); --sk-on-accent: #fff; }
+  .step .body { font-size: clamp(15px, 1.45vw, 20px); line-height: 1.25; }
+  .step .body b { display: block; font-weight: 400; color: var(--sk-title-text); }
+  .step .body span { font-size: .9em; }
 
-  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 13px 16px; margin-bottom: 10px; }
-  .card h3 { margin: 0 0 6px; font-size: clamp(13px, 1.25vw, 16px); }
-  .card p { margin: 0 0 6px; font-size: clamp(11.5px, 1.15vw, 14.5px); color: var(--muted); }
+  .card {
+    --card-line: var(--line); --card-fill: transparent;
+    position: relative; isolation: isolate; padding: 14px 18px; margin-bottom: 12px;
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 14px;
+    border: 2.5px solid var(--card-line); background: var(--card-fill); filter: url(#sk-wobble-soft);
+  }
+  .card h3 { margin: 0 0 6px; font-family: var(--sk-font-label); font-weight: 400; color: var(--sk-heading); font-size: clamp(17px, 1.6vw, 22px); line-height: 1.15; }
+  .card p { margin: 0 0 6px; font-size: clamp(14px, min(1.4vw, 2.45vh), 18.5px); line-height: 1.3; }
   .card p:last-child { margin-bottom: 0; }
-  .card.hero { background: #fff4ec; border-color: #f0c9ae; }
-  .card ul { margin: 0; padding-left: 17px; }
-  .card li { font-size: clamp(11.5px, 1.15vw, 14.5px); color: var(--muted); margin-bottom: 7px; }
+  .card b { font-weight: 400; color: var(--sk-title-text); }
+  .card.hero { --card-line: var(--sk-coral); --card-fill: color-mix(in oklab, var(--sk-coral) 9%, var(--sk-page)); }
+  .card.hero h3 { color: var(--sk-coral-text); }
+  .card ul { margin: 0; padding-left: 19px; }
+  .card li { font-size: clamp(14.5px, 1.4vw, 18.5px); margin-bottom: 5px; }
   .card li:last-child { margin-bottom: 0; }
-  .card li b { color: var(--text); font-weight: 600; }
+  .card li::marker { color: var(--sk-teal); }
   .cols.three { grid-template-columns: repeat(3, 1fr); }
   .cols.three .card { margin-bottom: 0; }
   .cols > div { display: flex; flex-direction: column; }
   #map td { padding-top: 2px; padding-bottom: 2px; }
-  #takeaways .qr-url { word-break: normal; font-size: clamp(9px, .8vw, 12px); }
+  #takeaways .card .qr-url { word-break: normal; font-size: clamp(9px, .8vw, 12px); }
   #takeaways .cols .cols { grid-template-columns: 1fr 1fr; gap: 14px; }
   .cols > div > .card:only-child { flex: 1; display: flex; flex-direction: column; justify-content: center; }
   #intro { padding-top: 14px; padding-bottom: 58px; }
   #intro .sub { margin-bottom: 8px; }
   #intro .cols { gap: 22px; }
   #intro .card { padding: clamp(14px, 2.2vh, 24px) clamp(18px, 2vw, 32px); }
-  #intro .card h3 { font-size: clamp(18px, min(2.5vw, 3.9vh), 37px); margin-bottom: clamp(10px, 2.4vh, 30px); }
+  #intro .card h3 { font-size: clamp(20px, min(2.7vw, 4.2vh), 40px); margin-bottom: clamp(10px, 2.4vh, 30px); }
   #intro .card ul { padding-left: 22px; }
-  #intro .card li { font-size: clamp(15px, min(2.05vw, 3.2vh), 31px); line-height: 1.45; margin-bottom: clamp(12px, 3.4vh, 46px); }
+  #intro .card li { font-size: clamp(16px, min(2.2vw, 3.4vh), 33px); line-height: 1.35; margin-bottom: clamp(12px, 3.2vh, 44px); }
   #intro .card li:last-child { margin-bottom: 0; }
-  .card a { color: var(--accent-2); font-weight: 700; text-underline-offset: 2px; }
-  .card a.feedback { font-family: var(--mono); font-size: clamp(11.5px, 1.1vw, 14px); }
+  #intro .card:nth-child(1) { --card-line: var(--sk-forest); }
+  #intro .card:nth-child(2) { --card-line: var(--sk-slate); }
+  .card a { color: var(--accent-2); text-underline-offset: 2px; }
   #takeaways .card { padding: 11px 15px; }
   .start:not(.again) .setup-head, .start.again .title-head { display: none; }
-  .start .card { padding: 10px 15px; margin-bottom: 5px; }
+  .start .card { padding: 10px 15px; margin-bottom: 7px; }
   .start .cols > div:last-child .qr { max-width: clamp(110px, 17vh, 170px); }
   .start .cols > div:last-child h3 { margin-bottom: 6px; }
-  .qr { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; }
+  .qr { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; border-radius: 6px; }
   #takeaways .qr { max-width: clamp(140px, 24vh, 230px); margin-top: 12px; }
   #about .card { padding: clamp(14px, 2.2vh, 24px) clamp(18px, 2vw, 32px); margin-bottom: 0; }
-  #about .card h3 { font-size: clamp(18px, min(2.5vw, 3.9vh), 37px); margin-bottom: 4px; }
-  #about .card .role { font-size: clamp(13px, 1.4vw, 18px); color: var(--muted); margin-bottom: clamp(10px, 2.4vh, 24px); }
+  #about .card h3 { font-size: clamp(20px, min(2.7vw, 4.2vh), 40px); margin-bottom: 4px; }
+  #about .card .role { font-size: clamp(14px, 1.5vw, 20px); margin-bottom: clamp(10px, 2.4vh, 24px); }
   #about .card ul { padding-left: 22px; }
-  #about .card li { font-size: clamp(14px, min(1.8vw, 3vh), 27px); line-height: 1.45; margin-bottom: clamp(10px, 2.6vh, 32px); }
+  #about .card li { font-size: clamp(15px, min(1.9vw, 3vh), 28px); line-height: 1.3; margin-bottom: clamp(8px, 2.2vh, 28px); }
   #about .card li:last-child { margin-bottom: 0; }
   #about .who { display: flex; align-items: center; gap: clamp(12px, 1.6vw, 22px); margin-bottom: clamp(10px, 2.4vh, 24px); }
   #about .who .role { margin-bottom: 0; }
-  #about .headshot { width: clamp(64px, 13vh, 120px); height: auto; border-radius: 50%; flex: 0 0 auto; }
-  #about .card .contact { font-size: clamp(13px, 1.4vw, 18px); margin: clamp(10px, 2.4vh, 24px) 0 0; }
+  #about .headshot { width: clamp(64px, 13vh, 120px); height: auto; border-radius: 50%; flex: 0 0 auto; border: 3px solid var(--sk-line); }
+  #about .card .contact { font-size: clamp(14px, 1.5vw, 20px); margin: clamp(10px, 2.4vh, 24px) 0 0; }
+  #about .card:nth-child(2) { --card-line: var(--sk-blue); }
   #connect .card { padding: clamp(18px, 3.4vh, 40px) clamp(20px, 2.4vw, 40px); margin-bottom: 0; }
-  #connect .card .num { font-family: var(--mono); color: var(--accent); font-weight: 700; font-size: clamp(14px, 1.4vw, 18px); margin: 0 0 clamp(8px, 1.8vh, 18px); }
-  #connect .card h3 { font-size: clamp(20px, min(2.8vw, 4.4vh), 42px); line-height: 1.25; margin: 0; }
+  #connect .card .num { font-family: var(--sk-font-title); color: var(--sk-teal-text); font-size: clamp(22px, 2.2vw, 32px); margin: 0 0 clamp(8px, 1.8vh, 18px); }
+  #connect .card.hero .num { color: var(--sk-coral-text); }
+  #connect .card h3 { font-family: var(--sk-font-body); color: var(--sk-title-text); font-size: clamp(22px, min(3vw, 4.8vh), 46px); line-height: 1.2; margin: 0; }
   #connect .eyebrow { margin-bottom: clamp(10px, 2vh, 20px); }
   #connect .cols { grid-template-columns: 1fr 1fr; }
-  .qr-url { font-family: var(--mono); font-size: clamp(10px, 1vw, 12.5px); color: var(--text); word-break: break-all; margin: 9px 0 0; }
+  .card .qr-url, .qr-url { font-family: var(--mono); font-size: clamp(10px, 1vw, 12.5px); color: var(--text); word-break: break-all; margin: 9px 0 0; }
 
   pre {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
-    padding: 10px 13px; font-family: var(--mono); font-size: clamp(10.5px, 1.02vw, 13px);
+    background: var(--code-bg); border: 1.5px solid color-mix(in oklab, var(--sk-ink) 25%, var(--code-bg)); border-radius: 10px;
+    padding: clamp(6px, 1.2vh, 10px) 13px; font-family: var(--mono); font-size: clamp(10.5px, min(1.02vw, 1.8vh), 13px); color: var(--sk-ink);
     overflow-x: auto; margin: 0 0 8px; line-height: 1.55;
   }
-  pre .c { color: var(--muted); }
-  pre .you { color: var(--accent); font-weight: 700; }
-  code { font-family: var(--mono); background: var(--panel-2); padding: 1px 5px; border-radius: 4px; font-size: .92em; }
+  pre .c { color: color-mix(in oklab, var(--sk-ink) 62%, var(--code-bg)); }
+  pre .you { color: var(--sk-rust-text); font-weight: 700; }
+  code { font-family: var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: .78em; color: var(--sk-ink); }
 
   .bar {
     position: fixed; left: 0; right: 0; bottom: 0; height: 52px;
     display: flex; align-items: center; gap: 14px; padding: 0 24px;
-    background: var(--panel); border-top: 1px solid var(--border);
+    font-family: var(--sk-font-label); color: var(--sk-heading);
   }
-  .bar .dots { display: flex; gap: 7px; }
+  .bar::before {
+    content: ""; position: absolute; left: -10px; right: -10px; top: 0; height: 0;
+    border-top: 2.5px solid var(--sk-line); filter: url(#sk-wobble-line);
+  }
+  .bar .dots { display: flex; gap: 8px; }
   .bar .dot {
-    width: 10px; height: 10px; border-radius: 50%; background: var(--border);
-    border: none; padding: 0; cursor: pointer;
+    width: 12px; height: 12px; border-radius: 50%; background: var(--sk-track);
+    border: none; padding: 0; cursor: pointer; filter: url(#sk-wobble);
   }
-  .bar .dot.on { background: var(--accent); }
-  .bar .title { font-size: 13px; color: var(--muted); }
-  .bar .count { margin-left: auto; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
-  .bar .hint { font-size: 12px; color: var(--muted); }
+  .bar .dot.on { background: var(--sk-mustard); }
+  .bar .title { font-size: 18px; }
+  .bar .count { margin-left: auto; font-size: 18px; }
+  .bar .hint { font-size: 16px; color: var(--muted); }
   .bar > * { white-space: nowrap; }
   .bar .repo { font-family: var(--mono); font-size: 12.5px; color: var(--muted); text-decoration: none; }
   .bar .repo:hover { color: var(--accent-2); }
@@ -179,13 +213,13 @@
   }
 </style>
 </head>
-<body>
+<body class="sk-paper">
 
 <!-- 0 ─ start here -->
 <section class="screen start">
   <header class="title-head">
     <div class="eyebrow">Matt Wynne &amp; Steven Diamante · Maven · 2 Dec 2026 · 3–6:30pm EST</div>
-    <h1>Build your own coding agent</h1>
+    <h1 class="sk-title"><span class="sk-burst"><span class="sk-hl">Build your own</span><br><span class="sk-hl">coding agent</span></span></h1>
     <p class="sub">Fifteen lessons, no frameworks.</p>
   </header>
   <header class="setup-head">
@@ -405,7 +439,7 @@ npm run build             <span class="c"># the types</span></pre>
           <polygon points="0,0 10,5 0,10" fill="currentColor"/>
         </marker>
         <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <polygon points="0,0 10,5 0,10" fill="#c2410c"/>
+          <polygon points="0,0 10,5 0,10" fill="#F76C37"/>
         </marker>
       </defs>
 
@@ -414,14 +448,14 @@ npm run build             <span class="c"># the types</span></pre>
       <text x="34" y="166" font-size="11.5" fill="currentColor" opacity=".78">You: What is the capital of France?</text>
       <text x="34" y="190" font-size="11.5" fill="currentColor" opacity=".78">Assistant: …</text>
 
-      <text x="555" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="#c2410c">this array IS the memory</text>
-      <rect x="400" y="58" width="310" height="186" rx="11" fill="none" stroke="#c2410c" stroke-width="2.4"/>
-      <text x="555" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="#c2410c">messages[ ]</text>
-      <line x1="420" y1="98" x2="690" y2="98" stroke="#c2410c" stroke-width=".9" opacity=".38"/>
+      <text x="555" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="#964E34">this array IS the memory</text>
+      <rect x="400" y="58" width="310" height="186" rx="11" fill="none" stroke="#F76C37" stroke-width="2.4"/>
+      <text x="555" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="#964E34">messages[ ]</text>
+      <line x1="420" y1="98" x2="690" y2="98" stroke="#F76C37" stroke-width=".9" opacity=".38"/>
       <text x="418" y="124" font-size="12" fill="currentColor" opacity=".82">user: "What is the capital of France?"</text>
       <text x="418" y="150" font-size="12" fill="currentColor" opacity=".82">assistant: "…"</text>
       <text x="418" y="176" font-size="12" fill="currentColor" opacity=".82">user: "…"</text>
-      <text x="418" y="212" font-size="12" fill="#c2410c" opacity=".9">↑ the last one is always yours</text>
+      <text x="418" y="212" font-size="12" fill="#964E34" opacity=".9">↑ the last one is always yours</text>
 
       <rect x="840" y="106" width="230" height="104" rx="11" fill="none" stroke="currentColor" stroke-width="1.7"/>
       <text x="955" y="150" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">The model</text>
@@ -433,8 +467,8 @@ npm run build             <span class="c"># the types</span></pre>
       <line x1="710" y1="128" x2="832" y2="128" stroke="currentColor" stroke-width="1.8" marker-end="url(#a1)"/>
       <text x="775" y="116" text-anchor="middle" font-size="11.5" fill="currentColor">POST the whole array</text>
 
-      <line x1="840" y1="188" x2="718" y2="188" stroke="#c2410c" stroke-width="2.2" marker-end="url(#a2)"/>
-      <text x="775" y="208" text-anchor="middle" font-size="11.5" fill="#c2410c" font-weight="600">append the reply</text>
+      <line x1="840" y1="188" x2="718" y2="188" stroke="#F76C37" stroke-width="2.2" marker-end="url(#a2)"/>
+      <text x="775" y="208" text-anchor="middle" font-size="11.5" fill="#964E34" font-weight="600">append the reply</text>
 
       <line x1="400" y1="188" x2="278" y2="188" stroke="currentColor" stroke-width="1.8" marker-end="url(#a1)"/>
       <text x="335" y="208" text-anchor="middle" font-size="11.5" fill="currentColor">print the reply</text>
@@ -460,20 +494,20 @@ npm run build             <span class="c"># the types</span></pre>
           <polygon points="0,0 10,5 0,10" fill="currentColor"/>
         </marker>
         <marker id="t2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <polygon points="0,0 10,5 0,10" fill="#c2410c"/>
+          <polygon points="0,0 10,5 0,10" fill="#F76C37"/>
         </marker>
       </defs>
 
       <!-- ── call 1 ── -->
-      <circle cx="45" cy="88" r="26" fill="currentColor"/>
-      <text x="45" y="96" text-anchor="middle" font-size="21" font-weight="700" fill="#f6f7f9">1</text>
+      <circle cx="45" cy="88" r="26" fill="#EEA306"/>
+      <text x="45" y="96" text-anchor="middle" font-size="21" font-weight="700" fill="#1B1B1B">1</text>
       <text x="45" y="130" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor" letter-spacing="1">CALL</text>
 
       <rect x="92" y="36" width="400" height="104" rx="10" fill="none" stroke="currentColor" stroke-width="1.6"/>
       <text x="106" y="58" font-size="13.5" font-weight="700" fill="currentColor">you send the tools it may use</text>
       <text x="106" y="84" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace" fill="currentColor" opacity=".85">messages: [ …, { role: "user",</text>
       <text x="106" y="103" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace" fill="currentColor" opacity=".85">    content: "What is this project called?" } ]</text>
-      <text x="106" y="128" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#c2410c">tools: [ read_file ]</text>
+      <text x="106" y="128" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#964E34">tools: [ read_file ]</text>
 
       <line x1="492" y1="88" x2="524" y2="88" stroke="currentColor" stroke-width="1.8" marker-end="url(#t1)"/>
       <rect x="532" y="58" width="140" height="60" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
@@ -482,28 +516,28 @@ npm run build             <span class="c"># the types</span></pre>
 
       <rect x="712" y="36" width="460" height="104" rx="10" fill="none" stroke="currentColor" stroke-width="1.6"/>
       <text x="726" y="58" font-size="13.5" font-weight="700" fill="currentColor">it does not answer — it asks</text>
-      <text x="726" y="84" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#c2410c">finish_reason: "tool_calls"</text>
+      <text x="726" y="84" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#964E34">finish_reason: "tool_calls"</text>
       <text x="726" y="103" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace" fill="currentColor" opacity=".85">tool_calls: [ { name: "read_file",</text>
       <text x="726" y="122" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace" fill="currentColor" opacity=".85">    arguments: { path: "package.json" } } ]</text>
 
       <!-- ── between the calls ── -->
-      <path d="M942 140 L942 203 L846 203" fill="none" stroke="#c2410c" stroke-width="2.2" marker-end="url(#t2)"/>
+      <path d="M942 140 L942 203 L846 203" fill="none" stroke="#F76C37" stroke-width="2.2" marker-end="url(#t2)"/>
 
-      <rect x="430" y="172" width="408" height="62" rx="10" fill="#fff4ec" stroke="#c2410c" stroke-width="2.4"/>
-      <text x="634" y="196" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">your code runs it — the model never does</text>
-      <text x="634" y="220" text-anchor="middle" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#c2410c" opacity=".9">readFile("package.json")</text>
+      <rect x="430" y="172" width="408" height="62" rx="10" fill="#FEEDE3" stroke="#F76C37" stroke-width="2.4"/>
+      <text x="634" y="196" text-anchor="middle" font-size="14" font-weight="700" fill="#964E34">your code runs it — the model never does</text>
+      <text x="634" y="220" text-anchor="middle" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#964E34" opacity=".9">readFile("package.json")</text>
 
-      <path d="M430 203 L262 203 L262 258" fill="none" stroke="#c2410c" stroke-width="2.2" marker-end="url(#t2)"/>
+      <path d="M430 203 L262 203 L262 258" fill="none" stroke="#F76C37" stroke-width="2.2" marker-end="url(#t2)"/>
 
       <!-- ── call 2 ── -->
-      <circle cx="45" cy="318" r="26" fill="#c2410c"/>
-      <text x="45" y="326" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">2</text>
-      <text x="45" y="360" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c2410c" letter-spacing="1">CALL</text>
+      <circle cx="45" cy="318" r="26" fill="#F76C37"/>
+      <text x="45" y="326" text-anchor="middle" font-size="21" font-weight="700" fill="#1B1B1B">2</text>
+      <text x="45" y="360" text-anchor="middle" font-size="11.5" font-weight="700" fill="#964E34" letter-spacing="1">CALL</text>
 
       <rect x="92" y="266" width="400" height="104" rx="10" fill="none" stroke="currentColor" stroke-width="1.6"/>
       <text x="106" y="288" font-size="13.5" font-weight="700" fill="currentColor">you send it all again, plus the result</text>
       <text x="106" y="314" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace" fill="currentColor" opacity=".85">messages: [ …, { role: "tool",</text>
-      <text x="106" y="333" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#c2410c">    content: "{ name: coding-agent-workshop }" } ]</text>
+      <text x="106" y="333" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#964E34">    content: "{ name: coding-agent-workshop }" } ]</text>
       <text x="106" y="358" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace" fill="currentColor" opacity=".85">tools: [ read_file ]</text>
 
       <line x1="492" y1="318" x2="524" y2="318" stroke="currentColor" stroke-width="1.8" marker-end="url(#t1)"/>
@@ -618,17 +652,17 @@ Tool: read_file(.env)
       <text x="550" y="52" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">main conversation</text>
       <rect x="330" y="70" width="440" height="34" rx="7" fill="none" stroke="currentColor" stroke-width="1.4"/>
       <text x="350" y="92" font-size="15" fill="currentColor">your question</text>
-      <rect x="330" y="114" width="440" height="150" rx="7" fill="#fff4ec" stroke="#c2410c" stroke-width="2"/>
-      <text x="350" y="142" font-size="15" font-weight="700" fill="#c2410c">001-single-turn.md</text>
-      <text x="350" y="168" font-size="15" font-weight="700" fill="#c2410c">002-stateless-agent-loop.md</text>
-      <text x="350" y="194" font-size="15" font-weight="700" fill="#c2410c">003-stateful-agent-loop.md</text>
-      <text x="350" y="220" font-size="15" fill="#c2410c">… every file, in full</text>
-      <text x="350" y="248" font-size="13" fill="#c2410c" opacity=".85">sent again with every request from now on</text>
+      <rect x="330" y="114" width="440" height="150" rx="7" fill="#FEEDE3" stroke="#F76C37" stroke-width="2"/>
+      <text x="350" y="142" font-size="15" font-weight="700" fill="#964E34">001-single-turn.md</text>
+      <text x="350" y="168" font-size="15" font-weight="700" fill="#964E34">002-stateless-agent-loop.md</text>
+      <text x="350" y="194" font-size="15" font-weight="700" fill="#964E34">003-stateful-agent-loop.md</text>
+      <text x="350" y="220" font-size="15" fill="#964E34">… every file, in full</text>
+      <text x="350" y="248" font-size="13" fill="#964E34" opacity=".85">sent again with every request from now on</text>
       <rect x="330" y="274" width="440" height="34" rx="7" fill="none" stroke="currentColor" stroke-width="1.4"/>
       <text x="350" y="296" font-size="15" fill="currentColor">fifteen lines of summary</text>
       <text x="850" y="100" font-size="16" fill="currentColor" opacity=".7">800 tokens</text>
-      <text x="850" y="200" font-size="26" fill="#c2410c">↓</text>
-      <text x="850" y="298" font-size="22" font-weight="700" fill="#c2410c">9834 tokens</text>
+      <text x="850" y="200" font-size="26" fill="#964E34">↓</text>
+      <text x="850" y="298" font-size="22" font-weight="700" fill="#964E34">9834 tokens</text>
     </svg>
     <figcaption>Then “What is the capital of France?” costs <b>9834 prompt tokens</b>. Measured, in <code>agent.log</code>.</figcaption>
   </figure>
@@ -644,27 +678,27 @@ Tool: read_file(.env)
     <svg viewBox="0 0 1100 360" role="img" aria-label="The main agent calls subagent with a task. The subagent's own conversation holds every file and reaches 9464 tokens. Only its answer comes back; the main conversation is 1736 tokens.">
       <defs>
         <marker id="s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><polygon points="0,0 10,5 0,10" fill="currentColor"/></marker>
-        <marker id="s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><polygon points="0,0 10,5 0,10" fill="#c2410c"/></marker>
+        <marker id="s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><polygon points="0,0 10,5 0,10" fill="#F76C37"/></marker>
       </defs>
       <rect x="60" y="60" width="380" height="240" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
       <text x="250" y="92" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">main conversation</text>
       <text x="90" y="136" font-size="15" fill="currentColor">your question</text>
       <text x="90" y="170" font-size="15" fill="currentColor">subagent(“Read every spec…”)</text>
-      <text x="90" y="204" font-size="15" font-weight="700" fill="#c2410c">fifteen lines of summary</text>
+      <text x="90" y="204" font-size="15" font-weight="700" fill="#964E34">fifteen lines of summary</text>
       <text x="90" y="238" font-size="15" fill="currentColor">capital of France?</text>
       <text x="250" y="282" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">1736 tokens</text>
 
-      <rect x="660" y="60" width="380" height="240" rx="12" fill="#fff4ec" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5"/>
-      <text x="850" y="92" text-anchor="middle" font-size="18" font-weight="700" fill="#c2410c">subagent's conversation</text>
-      <text x="690" y="136" font-size="15" fill="#c2410c">system message + the task</text>
-      <text x="690" y="170" font-size="15" fill="#c2410c">every file, in full</text>
-      <text x="690" y="204" font-size="15" font-weight="700" fill="#c2410c">fifteen lines of summary</text>
-      <text x="850" y="282" text-anchor="middle" font-size="20" font-weight="700" fill="#c2410c">9464 tokens, thrown away</text>
+      <rect x="660" y="60" width="380" height="240" rx="12" fill="#FEEDE3" stroke="#F76C37" stroke-width="2" stroke-dasharray="7 5"/>
+      <text x="850" y="92" text-anchor="middle" font-size="18" font-weight="700" fill="#964E34">subagent's conversation</text>
+      <text x="690" y="136" font-size="15" fill="#964E34">system message + the task</text>
+      <text x="690" y="170" font-size="15" fill="#964E34">every file, in full</text>
+      <text x="690" y="204" font-size="15" font-weight="700" fill="#964E34">fifteen lines of summary</text>
+      <text x="850" y="282" text-anchor="middle" font-size="20" font-weight="700" fill="#964E34">9464 tokens, thrown away</text>
 
       <line x1="440" y1="150" x2="650" y2="150" stroke="currentColor" stroke-width="2" marker-end="url(#s1)"/>
       <text x="545" y="138" text-anchor="middle" font-size="14" fill="currentColor">the task</text>
-      <line x1="660" y1="216" x2="450" y2="216" stroke="#c2410c" stroke-width="2.4" marker-end="url(#s2)"/>
-      <text x="545" y="240" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">only the final answer</text>
+      <line x1="660" y1="216" x2="450" y2="216" stroke="#F76C37" stroke-width="2.4" marker-end="url(#s2)"/>
+      <text x="545" y="240" text-anchor="middle" font-size="14" font-weight="700" fill="#964E34">only the final answer</text>
     </svg>
     <figcaption>Same task, same question about France: <b>9834 → 1736 prompt tokens</b> in the main conversation.</figcaption>
   </figure>
@@ -680,29 +714,29 @@ Tool: read_file(.env)
     <svg viewBox="0 0 1100 380" role="img" aria-label="The main agent hands one task each to three subagents for src, test and docs. Their conversations reach 3406, 17159 and 26990 tokens. Three answers come back and the main conversation ends at 1797 tokens.">
       <defs>
         <marker id="p1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><polygon points="0,0 10,5 0,10" fill="currentColor"/></marker>
-        <marker id="p2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><polygon points="0,0 10,5 0,10" fill="#c2410c"/></marker>
+        <marker id="p2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><polygon points="0,0 10,5 0,10" fill="#F76C37"/></marker>
       </defs>
       <rect x="60" y="120" width="300" height="140" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
       <text x="210" y="166" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">main agent</text>
       <text x="210" y="196" text-anchor="middle" font-size="15" fill="currentColor">three tasks, three answers</text>
       <text x="210" y="232" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">1797 tokens</text>
 
-      <rect x="680" y="20" width="360" height="90" rx="12" fill="#fff4ec" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5"/>
-      <text x="705" y="58" font-size="17" font-weight="700" fill="#c2410c">subagent: src</text>
-      <text x="705" y="88" font-size="16" fill="#c2410c">3406 tokens</text>
-      <rect x="680" y="145" width="360" height="90" rx="12" fill="#fff4ec" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5"/>
-      <text x="705" y="183" font-size="17" font-weight="700" fill="#c2410c">subagent: test</text>
-      <text x="705" y="213" font-size="16" fill="#c2410c">17159 tokens</text>
-      <rect x="680" y="270" width="360" height="90" rx="12" fill="#fff4ec" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5"/>
-      <text x="705" y="308" font-size="17" font-weight="700" fill="#c2410c">subagent: docs</text>
-      <text x="705" y="338" font-size="16" fill="#c2410c">26990 tokens</text>
+      <rect x="680" y="20" width="360" height="90" rx="12" fill="#FEEDE3" stroke="#F76C37" stroke-width="2" stroke-dasharray="7 5"/>
+      <text x="705" y="58" font-size="17" font-weight="700" fill="#964E34">subagent: src</text>
+      <text x="705" y="88" font-size="16" fill="#964E34">3406 tokens</text>
+      <rect x="680" y="145" width="360" height="90" rx="12" fill="#FEEDE3" stroke="#F76C37" stroke-width="2" stroke-dasharray="7 5"/>
+      <text x="705" y="183" font-size="17" font-weight="700" fill="#964E34">subagent: test</text>
+      <text x="705" y="213" font-size="16" fill="#964E34">17159 tokens</text>
+      <rect x="680" y="270" width="360" height="90" rx="12" fill="#FEEDE3" stroke="#F76C37" stroke-width="2" stroke-dasharray="7 5"/>
+      <text x="705" y="308" font-size="17" font-weight="700" fill="#964E34">subagent: docs</text>
+      <text x="705" y="338" font-size="16" fill="#964E34">26990 tokens</text>
 
       <line x1="360" y1="150" x2="670" y2="58" stroke="currentColor" stroke-width="2" marker-end="url(#p1)"/>
-      <line x1="680" y1="82" x2="372" y2="172" stroke="#c2410c" stroke-width="2.2" marker-end="url(#p2)"/>
+      <line x1="680" y1="82" x2="372" y2="172" stroke="#F76C37" stroke-width="2.2" marker-end="url(#p2)"/>
       <line x1="360" y1="183" x2="670" y2="183" stroke="currentColor" stroke-width="2" marker-end="url(#p1)"/>
-      <line x1="680" y1="203" x2="372" y2="203" stroke="#c2410c" stroke-width="2.2" marker-end="url(#p2)"/>
+      <line x1="680" y1="203" x2="372" y2="203" stroke="#F76C37" stroke-width="2.2" marker-end="url(#p2)"/>
       <line x1="360" y1="218" x2="670" y2="318" stroke="currentColor" stroke-width="2" marker-end="url(#p1)"/>
-      <line x1="680" y1="340" x2="372" y2="240" stroke="#c2410c" stroke-width="2.2" marker-end="url(#p2)"/>
+      <line x1="680" y1="340" x2="372" y2="240" stroke="#F76C37" stroke-width="2.2" marker-end="url(#p2)"/>
     </svg>
     <figcaption>Lesson 15 runs them one after another: about a minute. <b>Running them at the same time is the stretch.</b></figcaption>
   </figure>
