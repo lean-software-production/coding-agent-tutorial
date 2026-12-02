@@ -1,14 +1,22 @@
-import type { ChatToolCall } from "@openrouter/sdk/models";
+import type { ChatFunctionToolFunction, ChatToolCall } from "@openrouter/sdk/models";
 import * as cli from "../cli.ts";
 import * as log from "../log.ts";
+import * as editFile from "./edit-file.ts";
 import * as readFile from "./read-file.ts";
 
-export const schemas = [readFile.schema];
+type Tool = {
+  schema: ChatFunctionToolFunction;
+  run(args: Record<string, string>): Promise<string>;
+};
+
+const all: Tool[] = [readFile, editFile];
+
+export const schemas = all.map((tool) => tool.schema);
 
 export async function run(call: ChatToolCall) {
   cli.using(describe(call));
   const startedAt = Date.now();
-  const result = await readFile.run(JSON.parse(call.function.arguments)).catch(String);
+  const result = await dispatch(call).catch(String);
   log.write(`[tool] ${describe(call)} after ${Date.now() - startedAt}ms: ${result.length} chars`, result);
 
   return result;
@@ -16,4 +24,11 @@ export async function run(call: ChatToolCall) {
 
 export function describe(call: ChatToolCall) {
   return `${call.function.name}(${Object.values(JSON.parse(call.function.arguments)).join(", ")})`;
+}
+
+async function dispatch(call: ChatToolCall) {
+  const tool = all.find(({ schema }) => schema.function.name === call.function.name);
+  if (!tool) throw new Error(`there is no tool called ${call.function.name}.`);
+
+  return tool.run(JSON.parse(call.function.arguments));
 }

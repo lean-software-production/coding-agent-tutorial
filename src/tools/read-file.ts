@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
-import path from "node:path";
 import type { ChatFunctionToolFunction } from "@openrouter/sdk/models";
+import * as project from "./project.ts";
 
 export const schema: ChatFunctionToolFunction = {
   type: "function",
@@ -16,8 +16,5 @@ export const schema: ChatFunctionToolFunction = {
 };
 
 export async function run(args: { path: string }) {
-  const file = path.resolve(args.path);
-  if (!file.startsWith(process.cwd() + path.sep)) throw new Error(`${args.path} is outside this project.`);
-
-  return readFile(file, "utf8");
+  return readFile(project.insideProject(args.path), "utf8");
 }
