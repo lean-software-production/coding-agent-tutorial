@@ -1,5 +1,6 @@
 import type { ChatFunctionToolFunction, ChatToolCall } from "@openrouter/sdk/models";
 import * as cli from "../cli.ts";
+import * as guardrails from "../guardrails.ts";
 import * as log from "../log.ts";
 import * as bash from "./bash.ts";
 import * as editFile from "./edit-file.ts";
@@ -28,8 +29,12 @@ export function describe(call: ChatToolCall) {
 }
 
 async function dispatch(call: ChatToolCall) {
+  const args = JSON.parse(call.function.arguments);
+  const refusal = await guardrails.refusal(describe(call), args);
+  if (refusal) return refusal;
+
   const tool = all.find(({ schema }) => schema.function.name === call.function.name);
   if (!tool) throw new Error(`there is no tool called ${call.function.name}.`);
 
-  return tool.run(JSON.parse(call.function.arguments));
+  return tool.run(args);
 }

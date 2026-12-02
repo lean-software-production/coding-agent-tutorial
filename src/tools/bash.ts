@@ -20,6 +20,7 @@ export const schema: ChatFunctionToolFunction = {
 export async function run(args: { command: string }) {
   const { stdout, stderr, status } = spawnSync("bash", ["-c", args.command], {
     encoding: "utf8",
+    env: { ...process.env, OPENROUTER_API_KEY: undefined },
     timeout: MAX_SECONDS * 1000,
     maxBuffer: Infinity,
   });

@@ -1,5 +1,5 @@
 import chalk from "chalk";
-import { input } from "@inquirer/prompts";
+import { confirm, input } from "@inquirer/prompts";
 import { marked } from "marked";
 import { markedTerminal } from "marked-terminal";
 
@@ -17,4 +17,8 @@ export async function reply(text: string) {
 
 export function using(tool: string) {
   console.log(chalk.yellow(`Tool: ${tool}`));
+}
+
+export function allows(tool: string, rule: string) {
+  return confirm({ message: `Allow ${tool}? (${rule})`, default: false }).catch(() => false);
 }
