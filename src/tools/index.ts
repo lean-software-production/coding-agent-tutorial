@@ -1,6 +1,7 @@
 import type { ChatFunctionToolFunction, ChatToolCall } from "@openrouter/sdk/models";
 import * as cli from "../cli.ts";
 import * as log from "../log.ts";
+import * as bash from "./bash.ts";
 import * as editFile from "./edit-file.ts";
 import * as readFile from "./read-file.ts";
 
@@ -9,7 +10,7 @@ type Tool = {
   run(args: Record<string, string>): Promise<string>;
 };
 
-const all: Tool[] = [readFile, editFile];
+const all: Tool[] = [readFile, editFile, bash];
 
 export const schemas = all.map((tool) => tool.schema);
 
