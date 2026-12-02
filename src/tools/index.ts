@@ -5,13 +5,14 @@ import * as log from "../log.ts";
 import * as bash from "./bash.ts";
 import * as editFile from "./edit-file.ts";
 import * as readFile from "./read-file.ts";
+import * as skill from "./skill.ts";
 
 type Tool = {
   schema: ChatFunctionToolFunction;
   run(args: Record<string, string>): Promise<string>;
 };
 
-const all: Tool[] = [readFile, editFile, bash];
+const all: Tool[] = [readFile, editFile, bash, skill];
 
 export const schemas = all.map((tool) => tool.schema);
 

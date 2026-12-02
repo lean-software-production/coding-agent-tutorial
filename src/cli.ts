@@ -22,3 +22,7 @@ export function using(tool: string) {
 export function allows(tool: string, rule: string) {
   return confirm({ message: `Allow ${tool}? (${rule})`, default: false }).catch(() => false);
 }
+
+export function note(text: string) {
+  console.log(text);
+}
