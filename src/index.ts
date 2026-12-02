@@ -10,14 +10,15 @@ while (true) {
   messages.push({ role: "user", content: userMessage });
 
   let modelResponse = await llm.complete(messages, tools.schemas);
-  const call = modelResponse.toolCalls?.[0];
-  if (call) {
-    messages.push({ ...modelResponse, toolCalls: [call] });
-    messages.push({ role: "tool", toolCallId: call.id, content: await tools.run(call) });
+  if (modelResponse.toolCalls?.length) {
+    messages.push(modelResponse);
+    for (const call of modelResponse.toolCalls) {
+      messages.push({ role: "tool", toolCallId: call.id, content: await tools.run(call) });
+    }
     modelResponse = await llm.complete(messages, tools.schemas);
   }
 
-  const answer = String(modelResponse.content || "The model replied with nothing. It may want another tool, but gets one per prompt.");
+  const answer = String(modelResponse.content || "The model replied with nothing. It may want another tool, but gets one batch per prompt.");
   messages.push({ role: "assistant", content: answer });
 
   await cli.reply(answer);
