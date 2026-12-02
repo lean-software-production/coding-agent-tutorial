@@ -14,6 +14,7 @@ The feeling of an interactive agent chat comes from a loop, but without memory o
 - Send only the latest user prompt to the LLM.
 - Do not send previous prompts or replies.
 - Exit cleanly on Ctrl-C at the prompt, with a zero exit code and no stack trace.
+- The loop goes in `src/index.ts`. Handle Ctrl-C in `src/cli.ts`, where the prompt is.
 
 ## Example
 

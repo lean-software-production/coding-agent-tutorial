@@ -25,4 +25,5 @@ Rules:
 - Do not make a separate commit for the `WIP` ledger change.
 - Do not commit unrelated existing changes.
 - Keep the implementation scoped to the spec.
+- Put every change in the module that "Where the code goes" in `AGENTS.md` names, and keep `src/index.ts` a short prompt loop.
 - If checks fail and you cannot fix them within the spec, stop and report the failure.

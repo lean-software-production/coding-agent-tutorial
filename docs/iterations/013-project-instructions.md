@@ -12,6 +12,7 @@ Tell the agent the rules of the project it is working in.
 - Add the workspace's `AGENTS.md`, if there is one, to the end of the system message.
 - There is still exactly one system message.
 - Read the file once, when the agent starts.
+- Build the system message in `src/prompt.ts`.
 
 A cloned project's `AGENTS.md` is someone else's text, now speaking with the authority of your system prompt to an agent that has `bash`. The guardrails still apply; the instructions are only words. Read the file before you run an agent on code you do not trust.
 
@@ -49,11 +50,11 @@ You: What is the capital of France?
 Assistant: Paris. Ahoy
 ```
 
-Compare the last lines of `agent.log` before and after:
+Compare the response headlines in the session logs from before and after:
 
 ```text
-[llm] response: assistant text: 36 chars, 216 prompt tokens
-[llm] response: assistant text: 10 chars, 3016 prompt tokens
+[llm] response 1 after 640ms: assistant text: 36 chars, 216 prompt tokens
+[llm] response 1 after 910ms: assistant text: 10 chars, 3016 prompt tokens
 ```
 
 Every request now pays for testing advice, and a question about France has no use for it. Some instructions matter only for some tasks. This explains why the next iteration loads them when they are needed.

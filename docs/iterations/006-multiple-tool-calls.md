@@ -18,6 +18,7 @@ A model may ask for several independent tool calls at once. The agent should run
 - Preserve the tool-call order when returning results.
 - Run at most one tool-call batch per user prompt.
 - If the model asks for more tools after the batch, print a short error.
+- The batch loop goes in `src/index.ts`; each call still runs through `src/tools/index.ts`.
 
 ## Example
 

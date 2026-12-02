@@ -1,12 +1,6 @@
-import chalk from "chalk";
-import { input } from "@inquirer/prompts";
-import { OpenRouter } from "@openrouter/sdk";
+import * as cli from "./cli.ts";
+import * as llm from "./llm.ts";
 
-const client = new OpenRouter();
-const model = process.env.OPENROUTER_MODEL ?? "openai/gpt-6-luna"
+const userMessage = await cli.ask();
 
-const userMessage = await input({ message: chalk.cyan("You:") });
-
-const response = `TODO: call the model's API and respond to ${ userMessage }`;
-
-console.log(chalk.green(`Assistant: ${response}`));
+cli.reply(await llm.complete(userMessage));

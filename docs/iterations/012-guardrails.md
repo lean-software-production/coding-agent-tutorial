@@ -22,6 +22,7 @@ The model only ever asks. Your program decides what runs, so a rule in code hold
 - Ctrl-C at the question counts as no.
 - A call that matches no rule runs as before.
 - Remove `OPENROUTER_API_KEY` from the environment of `bash` commands, whatever the settings say.
+- Put the rules, the settings and the decision in `src/guardrails.ts`, and ask the question from `src/cli.ts`. `src/tools/index.ts` checks each call before it runs. Remove the key in `src/tools/bash.ts`.
 
 The `settings` rule is there because the agent's home can also be its workspace. Without it, the agent could edit its own settings and allow itself anything.
 

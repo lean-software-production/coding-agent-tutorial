@@ -14,21 +14,21 @@ Every iteration so far gave the agent something it could not do before. This one
 - Put a `system` message at the front of the conversation, before the first user prompt.
 - Add it to the conversation once. Every request then starts with it, including the ones inside the tool-call loop.
 - Keep its content to a handful of working habits in plain sentences, short enough to read aloud. For example: read a file before you change it; run the check after you change anything and read what it printed; a failing check is the only thing you work on until it passes; never say a job is done unless a command you ran says so.
-- Keep the prompt text in `src/index.ts`, in one clearly named constant.
+- Put the prompt in `src/prompt.ts`, as one clearly named constant, and export the system message from there. `src/index.ts` starts the conversation with it.
 
 ## Example
 
 Run `npm start` and ask for a change, saying nothing about checking:
 
 ```text
-You: Make the Assistant: label in src/index.ts blue.
-Tool: read_file(src/index.ts)
-Tool: edit_file(src/index.ts, chalk.green("Assistant:"), chalk.blue("Assistant:"))
+You: Make the Assistant: label in src/cli.ts blue.
+Tool: read_file(src/cli.ts)
+Tool: edit_file(src/cli.ts, chalk.green("Assistant:"), chalk.blue("Assistant:"))
 Tool: bash(npm run build)
 Assistant: Done. The label is blue and the project still compiles.
 ```
 
-Nobody asked for the third trace. Run the same prompt against 009 and it is not there. Your own run will wander more than this one; the shape does not. Put the file back with `git checkout src/index.ts`.
+Nobody asked for the third trace. Run the same prompt against 009 and it is not there. Your own run will wander more than this one; the shape does not. Put the file back with `git checkout src/cli.ts`.
 
 Now comment out the `system` message and ask again. That is the whole iteration, and it costs one line either way.
 

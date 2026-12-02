@@ -20,6 +20,7 @@ A second tool is where dispatch appears. The model names the tool it wants; the 
 - Answer a tool name you do not have with an error result that names it.
 - Start every error result with `Error:`.
 - Print a trace before running each tool: its name, with the argument values in parentheses.
+- Put the tool in `src/tools/edit-file.ts` and the dispatch in `src/tools/index.ts`. Move the check that keeps a path inside the project to `src/tools/project.ts`, so both file tools share it.
 
 ## Example
 
@@ -45,9 +46,9 @@ Assistant: Done. The title in scratch-note.txt is now "new".
 Run `npm start`, then try:
 
 ```text
-You: Make the Assistant: label in src/index.ts blue, and make sure it still compiles.
+You: Make the Assistant: label in src/cli.ts blue, and make sure it still compiles.
 ```
 
 The agent reads and edits the file, then tells you to run `npx tsc --noEmit` yourself, or claims it compiles without checking. It can change your code but cannot run anything, so nothing it does is ever verified. This explains why the next iteration adds a shell tool.
 
-Put the file back with `git checkout src/index.ts` and delete `scratch-note.txt`.
+Put the file back with `git checkout src/cli.ts` and delete `scratch-note.txt`.

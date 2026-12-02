@@ -55,6 +55,12 @@ and edit files, run commands, and follow a coding system prompt. The last five
 let it run in any folder, give it guardrails, and teach it project
 instructions, skills, and subagents.
 
+The code is split into small modules from the start: `src/index.ts` is the
+prompt loop, `src/cli.ts` the terminal, `src/llm.ts` the model call, and each
+tool gets its own file in `src/tools/`. The table in
+[AGENTS.md](AGENTS.md#where-the-code-goes) shows which module each iteration
+adds.
+
 Every iteration has an acceptance test. `npm test` runs them up to the
 iteration you are on, and `npm test -- 004` stops after 004. They use a fake
 model, so they need no key and cost nothing. A test that fails is telling you

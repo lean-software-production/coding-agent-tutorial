@@ -16,7 +16,8 @@ At its core, a single agent turn is just an API request to the model provider. Y
 - Colour the `You:` and `Assistant:` labels, using `chalk`.
 - Render the reply as terminal-friendly Markdown, using `marked` and `marked-terminal`.
 - Print a subtle horizontal rule after the reply.
-- Keep the presentation code small and easy to read.
+- Keep the starter's modules: `src/llm.ts` makes the model request, `src/cli.ts` asks for the prompt and shows the reply, and `src/index.ts` joins the two.
+- Keep the presentation code in `src/cli.ts`, small and easy to read.
 - Exit after the reply.
 
 ## Example

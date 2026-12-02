@@ -9,8 +9,8 @@ A subagent is the loop you already have, called as a tool. It starts with an emp
 ## Requirements
 
 - Build on 014.
-- Move the tool-call loop into a function that takes a task and a conversation, and returns the final text. The prompt loop calls it.
-- Add a `subagent` tool. It takes a `task`, runs that function on a new conversation, and returns the text.
+- Move the tool-call loop from `src/index.ts` into a function in `src/agent.ts` that takes a task, a conversation and the tools, and returns the final text. The prompt loop calls it.
+- Add a `subagent` tool in `src/tools/subagent.ts`. It takes a `task`, runs that function on a new conversation, and returns the text.
 - A new conversation holds the same system message and the task, and nothing from the conversation that asked.
 - A subagent has every tool except `subagent`.
 - Subagents run one at a time, in order.
@@ -28,13 +28,13 @@ Tool: read_file(docs/iterations/001-single-turn.md)
 You: What is the capital of France?
 ```
 
-In `agent.log`, the subagent's conversation grew and the main one did not:
+In the session log's headlines, the subagent's conversation grew and the main one did not:
 
 ```text
-[llm] response: assistant text: 1693 chars, 9464 prompt tokens
-[tool] subagent(Read every spec file in docs/iterations ...): 1693 chars
-[llm] response: assistant text: 1693 chars, 1334 prompt tokens
-[llm] response: assistant text: 35 chars, 1736 prompt tokens
+[llm] response 18 after 9100ms: assistant text: 1693 chars, 9464 prompt tokens
+[tool] subagent(Read every spec file in docs/iterations ...) after 61000ms: 1693 chars
+[llm] response 19 after 8800ms: assistant text: 1693 chars, 1334 prompt tokens
+[llm] response 20 after 700ms: assistant text: 35 chars, 1736 prompt tokens
 ```
 
 The question about France cost 9834 prompt tokens in 014. Now try three:

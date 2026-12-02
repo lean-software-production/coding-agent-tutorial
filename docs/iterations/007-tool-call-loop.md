@@ -19,6 +19,7 @@ To fulfill a prompt, the model might need to run a tool, examine the tool output
 - Print one trace per tool call.
 - Limit each user prompt to 25 tool-call rounds.
 - After the 25th round, make one final request that cannot call tools, and print its text.
+- The loop stays in `src/index.ts`. `src/llm.ts` takes the tool choice for the final request, and logs it in the request headline, so the final request shows up as `tool choice: none`.
 
 ## Example
 
@@ -28,7 +29,7 @@ Run `npm start`, then try:
 You: Read package.json, then read the entry point named by its main, bin, or start script. Summarize both files.
 Tool: read_file(package.json)
 Tool: read_file(src/index.ts)
-Assistant: package.json defines the project and start script. src/index.ts contains the CLI agent implementation.
+Assistant: package.json defines the project and start script. src/index.ts contains the agent's prompt loop.
 ```
 
 The second tool call may happen only after the model has seen `package.json`.
@@ -38,7 +39,7 @@ The second tool call may happen only after the model has seen `package.json`.
 Run `npm start`, then try:
 
 ```text
-You: Make the Assistant: label in src/index.ts blue.
+You: Make the Assistant: label in src/cli.ts blue.
 ```
 
 The agent reads the file and describes the change, but the only tool is `read_file`, so it has to ask you to make the edit yourself. It understands your code but cannot change it. This explains why the next iteration adds an editing tool.

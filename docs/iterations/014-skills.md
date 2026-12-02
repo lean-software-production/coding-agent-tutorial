@@ -16,7 +16,7 @@ A skill is a folder with a `SKILL.md`: a name and a description, then the instru
 - If a project skill and a personal skill share a name, use the project's and print `Project skill <name> replaces your personal one.`
 - If a skill has no valid name and description, skip it and print `Skipped <path>` and why.
 - Load the skills once, when the agent starts, and print `Skills: <count>`.
-- Keep the loading code in `src/skills.ts`.
+- Keep the loading code in `src/skills.ts`. Add the list to the system message in `src/prompt.ts`, and put the tool in `src/tools/skill.ts`.
 
 Like `AGENTS.md`, a skill in a cloned project is someone else's instructions to an agent with `bash`. Read it before you run the agent there.
 
@@ -58,11 +58,11 @@ You: Read every spec in docs/iterations and summarize each in one line.
 You: What is the capital of France?
 ```
 
-Compare the prompt tokens in `agent.log`:
+Compare the prompt tokens in the session log's response headlines:
 
 ```text
-[llm] response: tool_calls: bash(find docs/iterations ...), 800 prompt tokens
-[llm] response: assistant text: 6 chars, 9834 prompt tokens
+[llm] response 1 after 1200ms: tool_calls: bash(find docs/iterations ...), 800 prompt tokens
+[llm] response 19 after 700ms: assistant text: 6 chars, 9834 prompt tokens
 ```
 
 The summary was the only thing you wanted to keep, but every file it read is still in the conversation and goes back to the model with every request. This explains why the next iteration hands the reading to an agent that can forget it.

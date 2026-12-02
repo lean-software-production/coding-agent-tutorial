@@ -1,10 +1,13 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { test } from "node:test";
 
 import { runAgent } from "./support/agent.ts";
 import { resultOf } from "./support/fake-model.ts";
 import { calls, says, tool } from "./support/model-script.ts";
+import { sessionLog } from "./support/session-log.ts";
 
 test("011 works on the folder it was started in and logs in its own home", async (t) => {
   const readNotes = tool("read_file", { path: "notes.txt" });
@@ -16,8 +19,8 @@ test("011 works on the folder it was started in and logs in its own home", async
 
   assert.match(agent.output, /Assistant:\s+You need milk\./);
   assert.equal(resultOf(readNotes, agent.requests[1]), "buy milk");
-  assert.match(await agent.project.read("agent.log"), /read_file\(notes\.txt\)/);
-  await assert.rejects(agent.workspace.read("agent.log"));
+  assert.match(await sessionLog(agent.project), /read_file\(notes\.txt\)/);
+  assert.equal(existsSync(path.join(agent.workspace.root, "logs")), false);
 });
 
 test("011 loads .env from its own home, never from the workspace", async (t) => {

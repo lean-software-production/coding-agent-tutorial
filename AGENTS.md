@@ -19,6 +19,28 @@ Follow Kent Beck's rules of simple design, in order:
 - Optimize for readable tutorial code over robustness.
 - End relative imports in `.ts`, as in `./skills.ts`. Node runs the source directly, so `./skills.js` builds but crashes.
 
+## Where the code goes
+
+The agent is modular from the first iteration. Each module has one job, and a reader can find any behaviour by its file name. `src/index.ts` stays a short prompt loop that reads like a summary of the agent: ask, run, reply. If it starts to hold the details of a tool, the model call or the terminal, move them out.
+
+| Module | Its job | Arrives in |
+|---|---|---|
+| `src/index.ts` | The prompt loop. From 003 it also holds the conversation. | starter |
+| `src/cli.ts` | Everything the human sees or types: the prompt, the reply, the tool trace, and the guardrail question. | starter |
+| `src/llm.ts` | The OpenRouter client and the model request. | starter |
+| `src/tools/index.ts` | The list of tools. It runs a call, traces it and returns its result. | 004 |
+| `src/tools/<name>.ts` | One tool: its `schema` and its `run` function. | 004 onward |
+| `src/tools/project.ts` | Keeps paths inside the project. Shared by the file tools. | 008 |
+| `src/log.ts` | Writes the session log in `logs/`: a headline per event, with its details indented underneath. | 005 |
+| `src/prompt.ts` | The system message. | 010 |
+| `src/guardrails.ts` | The rules, the settings and the decision to run a call. | 012 |
+| `src/skills.ts` | Finds and parses skills. | 014 |
+| `src/agent.ts` | The tool-call loop as a function, so a subagent can run it too. | 015 |
+
+- Put new code in the module the table names. Create a module when its iteration arrives, not before.
+- A new tool is a new file in `src/tools/`, added to the list in `src/tools/index.ts`.
+- Import modules whole, as in `import * as cli from "./cli.ts"`, so every call says where it lives: `cli.reply(...)`, `llm.complete(...)`.
+
 ## Iteration workflows
 
 - When the user says "implement it" or asks for guided automatic implementation, read and follow `.agents/implement-it.md`.

@@ -19,20 +19,21 @@ A shell closes the loop: the agent can now change a file and then check its own 
 - Cut the output off after about 8000 characters and say so in the result.
 - Kill a command still running after 30 seconds and say so in the result.
 - Print a trace before running each tool.
+- Put the tool in `src/tools/bash.ts`.
 
 ## Example
 
 Run `npm start`, then ask for the thing 008 could only half-do:
 
 ```text
-You: Make the Assistant: label in src/index.ts blue, and make sure it still compiles.
-Tool: read_file(src/index.ts)
-Tool: edit_file(src/index.ts, chalk.green("Assistant:"), chalk.blue("Assistant:"))
+You: Make the Assistant: label in src/cli.ts blue, and make sure it still compiles.
+Tool: read_file(src/cli.ts)
+Tool: edit_file(src/cli.ts, chalk.green("Assistant:"), chalk.blue("Assistant:"))
 Tool: bash(npx tsc --noEmit)
 Assistant: Done. The label is blue and the project compiles with no errors.
 ```
 
-The third trace is the one that makes the first two worth anything. Put the file back with `git checkout src/index.ts`.
+The third trace is the one that makes the first two worth anything. Put the file back with `git checkout src/cli.ts`.
 
 You can watch the timeout too:
 
