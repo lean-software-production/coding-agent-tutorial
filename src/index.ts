@@ -4,4 +4,4 @@ import * as llm from "./llm.ts";
 const userMessage = await cli.ask();
 const modelResponse = await llm.complete(userMessage);
 
-cli.reply(modelResponse);
+await cli.reply(modelResponse);

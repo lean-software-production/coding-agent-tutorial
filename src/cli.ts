@@ -1,10 +1,16 @@
 import chalk from "chalk";
 import { input } from "@inquirer/prompts";
+import { marked } from "marked";
+import { markedTerminal } from "marked-terminal";
+
+marked.use(markedTerminal());
 
 export function ask() {
   return input({ message: chalk.cyan("You:") });
 }
 
-export function reply(text: string) {
-  console.log(chalk.green(`Assistant: ${text}`));
+export async function reply(text: string) {
+  console.log(chalk.green("Assistant:"));
+  console.log(await marked.parse(text));
+  console.log(chalk.dim("─".repeat(40)));
 }
