@@ -1,4 +1,4 @@
-# Command guard
+# Guardrails
 
 Ask the human before the agent does something risky, and let them decide in advance.
 

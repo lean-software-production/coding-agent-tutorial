@@ -13,7 +13,7 @@ Tell the agent the rules of the project it is working in.
 - There is still exactly one system message.
 - Read the file once, when the agent starts.
 
-A cloned project's `AGENTS.md` is someone else's text, now speaking with the authority of your system prompt to an agent that has `bash`. The command guard still applies; the instructions are only words. Read the file before you run an agent on code you do not trust.
+A cloned project's `AGENTS.md` is someone else's text, now speaking with the authority of your system prompt to an agent that has `bash`. The guardrails still apply; the instructions are only words. Read the file before you run an agent on code you do not trust.
 
 ## Example
 
@@ -33,7 +33,7 @@ Tool: bash(bin/setup --check)
 Tool: read_file(docs/iterations/README.md)
 ```
 
-Your own agent is now the coach. It went straight to the right file, because `AGENTS.md` says what "coach me" means. It needs your key in `.env` for this: the command guard hides `OPENROUTER_API_KEY` from the setup check, so a key that is only in the environment looks missing.
+Your own agent is now the coach. It went straight to the right file, because `AGENTS.md` says what "coach me" means. It needs your key in `.env` for this: the guardrails hide `OPENROUTER_API_KEY` from the setup check, so a key that is only in the environment looks missing.
 
 ## Pressure test
 
