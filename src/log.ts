@@ -1,7 +1,7 @@
 import { appendFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 
-const FOLDER = "logs";
+const FOLDER = path.join(import.meta.dirname, "..", "logs");
 const FILE = path.join(FOLDER, `session-${new Date().toISOString().replaceAll(":", "-")}.log`);
 
 mkdirSync(FOLDER, { recursive: true });
